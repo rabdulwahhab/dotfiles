@@ -32,6 +32,7 @@ alias rm="rm -rf --"
 alias l="ls"
 alias ll="ls -A"
 alias lll="ls -ltrAh"
+alias c='clear'
 
 # Enable aliases to be sudo’ed
 alias sudo='sudo '
