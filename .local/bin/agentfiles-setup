@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+: "${AGENTFILES_DIR:?Set AGENTFILES_DIR to the directory where agentfiles should live.}"
+
+case "$AGENTFILES_DIR" in
+  /*) ;;
+  *) AGENTFILES_DIR="$PWD/$AGENTFILES_DIR" ;;
+esac
+export AGENTFILES_DIR
+
+if ! command -v elixir >/dev/null; then
+  printf 'Install Elixir before running agentfiles-setup.\n' >&2
+  exit 1
+fi
+
+if [ ! -e "$AGENTFILES_DIR" ] && [ ! -L "$AGENTFILES_DIR" ]; then
+  git clone -- https://github.com/rabdulwahhab/agentfiles.git "$AGENTFILES_DIR"
+fi
+
+installer="$AGENTFILES_DIR/scripts/setup-global.exs"
+if [ ! -f "$installer" ]; then
+  printf 'Agentfiles installer is missing at %s. Choose an agentfiles checkout or a new directory.\n' "$installer" >&2
+  exit 1
+fi
+
+exec elixir "$installer"
