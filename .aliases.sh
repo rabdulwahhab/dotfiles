@@ -51,7 +51,7 @@ alias gwta='git worktree add'
 alias gwtrm='git worktree remove'
 alias gwtl='git worktree list'
 alias empty-commit='git commit --allow-empty -m'
-alias agentfiles-update='git -C ~/Projects/agentfiles pull'
+alias agentfiles-update='(cd "${AGENTFILES_DIR:?Set AGENTFILES_DIR to your agentfiles checkout.}" && git pull --ff-only && AGENTFILES_DIR="$PWD" elixir scripts/setup-global.exs)'
 
 # Miscellaneous
 alias weather="curl http://wttr.in"
